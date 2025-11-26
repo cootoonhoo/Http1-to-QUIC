@@ -1,0 +1,173 @@
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	oneside,			% para impressão em verso e anverso. Oposto a oneside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	brazil,				% o último idioma é o principal do documento
+	]{abntex2}
+
+% ---
+% PACOTES
+% ---
+
+% ---
+% Pacotes fundamentais 
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+% ---
+
+%--------------Pacotes de citações
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}	% Citações padrão ABNT
+
+\usepackage{hyperref}
+
+% --- 
+% CONFIGURAÇÕES DE PACOTES
+% --- 
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title}, 
+		pdfauthor={\@author},
+    	pdfsubject={\imprimirpreambulo},
+	    pdfcreator={LaTeX with abnTeX2},
+		pdfkeywords={abnt}{latex}{abntex}{abntex2}{plano de trabalho}, 
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+%-----------------------------------------
+\begin{document}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+\textbf{Graduação em Sistemas de Informação - UFU}
+%\textbf{Graduação em Ciência da Computação - UFU}
+
+\textbf{Disciplina:} FACOM31701 - Trabalho de Conclusão de Curso 1 %BSI-UDI
+%\textbf{Disciplina:} FACOM32703 - Projeto de Graduação I - %BSI-UDI Nova
+%\textbf{Disciplina:} FACOM31703 - Trabalho de Conclusão de Curso 1 %BSI-MC Nova
+%\textbf{Disciplina:} GBC072 - Projeto de Graduação 1 - %BCC
+%\textbf{Disciplina:} FACOM31704 - Metodologia Científica em Computação e Informática %%BCC Nova
+
+\textbf{Professor:} Prof. Dr. Rafael Dias Araújo
+%\textbf{Professor:} Prof. Dr. Victor Sobreira
+
+\textbf{Aluno(a):} Marco Antonio Batista de Souza
+
+\textbf{Orientador(a):} Thiago Pirola Ribeiro
+
+\textbf{Tipo do Trabalho de TCC:} Tecnológico (software).
+
+% ------------------ Título -----------------------
+\section*{\centerline{\Large \textbf{Entrega 1 (E1) - Visão geral sobre o tema escolhido}}}
+% -------------------------------------------------
+
+%------------------- Corpo de dados --------------
+\vspace*{0.5cm}
+
+\chapter{Interoperabilidade na Web: Desenvolvimento de um Adaptador Sidecar para Integração de Clientes HTTP/1.1 ao Protocolo QUIC.}
+
+A internet moderna tem passado por uma mudança de paradigma fundamental em sua camada de transporte. Durante décadas, o protocolo TCP (Transmission Control Protocol) junto com o HTTP/1.1 (Hypertext Transfer Protocol) foi o alicerce da comunicação web. No entanto, com a demanda crescente por baixa latência e a instabilidade de redes móveis, o TCP começou a apresentar gargalos arquiteturais. Em resposta a isso, o IETF (Internet Engineering Task Force) padronizou o protocolo QUIC (Quick UDP Internet Connections). Baseado em UDP (User Datagram Protocol), o QUIC oferece conexões mais rápidas, criptografia TLS 1.3 (Transpor Layer Security) obrigatória e melhor controle de congestionamento. 
+
+A maioria das aplicações, microsserviços e dispositivos IoT (Internet of Things) existentes foram desenvolvidos utilizando tecnológicas que se comunicam apenas pelo protocolo TCP e HTTP/1.1. A migração desses sistemas para o protocolo QUIC apresenta um alto custo e horas de desenvolvimento. Diante disso, surge o questionamento: Como facilitar o acesso à infraestrutura moderna baseada em QUIC para aplicações legadas, sem altos custos de refatoração ou substituição por completa de sistemas? \textbf{Revisar esse parágrafo}
+
+Diversos estudos abordam a evolução dos protocolos de transporte web e os desafios de sua adoção.\cite{Langley2017QUIC},  e a documentação oficial da IETF RFC-9000 \cite{RFC9000} destacam a importância do protocolo QUIC não só demonstrando como sua arquitetura baseada em UDP soluciona gargalos históricos do TCP, mas também como o Head-of-Line Blocking. Além disso, trabalhos como os de \cite{QuicTCP} indicam que o HTTP/3 oferece ganhos significativos de latência em redes instáveis, validando a motivação para a migração tecnológica proposta neste trabalho.
+
+
+\newpage
+
+Parágrafo 1 - contextualização do tema, ou seja, uma descrição sobre o ambiente/cenário que o tema está inserido. Busque, por exemplo, por monografias defendidas por alunos da FACOM no repositório UFU \cite{ReposiorioUFU} e outras instituições. Em geral, a contextualização do tema se encontra nos primeiros parágrafos do Capítulo 1.
+
+Parágrafo 2 - discuta a relevância do tema para a sociedade e/ou para a academia. Uma boa forma de convencer o leitor sobre a relevância do tema envolve o uso de dados/fatos/estatísticas. Sempre utilize referências para comprovar a origem das informações.
+
+Parágrafo 3 - liste e discuta brevemente alguns trabalhos relacionados sobre o tema. Em linhas gerais, quais problemas foram abordados por tais trabalhos? Uma estrutura muito comum para esse tipo de parágrafo é a seguinte: ``Os trabalhos X, Y e Z fornecem resultados que mostram a importância do tema. Já os trabalhos A, B e C indicam que os métodos propostos possuem bons resultados em conjuntos de dados semelhantes.'' Novamente, é importante buscar por monografias defendidas, por exemplo, por alunos da FACOM ou outras instituições, bem como trabalhos publicados em conferências e revistas qualificadas, para observar como os demais autores redigiram este texto.
+
+Parágrafo 4 - enuncie os objetivos gerais do trabalho. Os objetivos poderão mudar ao longo do processo. A ideia aqui é fornecer um primeiro rascunho sobre o que será feito. Lembre-se das aulas e do livro de referência \cite{metodologiaWazlawick}, especialmente da Seção 6.1 do livro em sua terceira edição. A redação do objetivo deve seguir algumas regras.
+
+Parágrafo 5 - apresente algoritmos/softwares/hardwares/métodos que possivelmente serão utilizados durante o desenvolvimento do trabalho. O conjunto de ferramentas poderá mudar ao longo do processo. A ideia aqui é fornecer um primeiro rascunho sobre as ferramentas que acreditam que serão utilizadas.
+
+Parágrafo 6 - elabore, em conjunto com seu orientador, um parágrafo que justifique o estilo de maturidade de pesquisa que será adotado em seu TCC, conforme nomenclatura definida no Capítulo 5 do livro de referência \cite{metodologiaWazlawick}. Neste parágrafo, justifique a resposta fornecida no campo ``Tipo do Trabalho de TCC'', classificando seu trabalho como sendo Científico ou Tecnológico.
+
+Parágrafo 7 - Ao final desta entrega, apresente um resumo sobre os Capítulos 3 e 4 do livro de referência \cite{metodologiaWazlawick}.
+
+Observações:
+
+\begin{enumerate}
+    \item É de suma importância que os 5 parágrafos acima sejam coesos. Ou seja, o texto como um todo precisa fazer sentido;
+    \item Use o formato de citações do Latex para apresentar as referências presentes em todos os parágrafos. O objetivo aqui é começar a entender como as citações funcionam no Latex, em particular o BibTeX. Iremos discutir o posicionamento de citações no texto e a ABNT em aulas posteriores. Um tutorial de como utilizar o overleaf está disponível em \cite{TutorialOverleaf}. Note que neste modelo que foi fornecido para a entrega 1, além do arquivo main.tex que será utilizado para redigir seu texto, há um arquivo chamado ref.bib que contém algumas referências como exemplo.
+    \item No caso do \textbf{relatório técnico profissional}, o texto da entrega deve estar contextualizando a empresa e o escopo do relatório (sobre o que será relatado).
+    \item No caso de \textbf{desenvolvimento de um software}, foque na contextualização do problema a ser resolvido e na viabilidade (demanda) da solução que será proposta.
+    \item No caso de um \textbf{plano de negócios}, o texto também deve contextualizar o negócio e o(s) problema(s) que ele potencialmente soluciona e trazer uma visão geral da proposta de negócio.
+    \item Junto da entrega, o aluno deverá anexar um comprovante de concordância do seu orientador quanto ao texto sendo submetido. O comprovante de concordância poderá ser um e-mail do seu orientador, onde ele manifesta autorização para submeter o texto, ou uma assinatura digital do orientador, por exemplo, gov.br no PDF submetido.
+\end{enumerate}
+
+\chapter{Tema Escolhido}
+
+Elabore aqui o texto para entrega, conforme relação de parágrafos proposta no enunciado.
+
+Ao final desta entrega, apresentar um resumo sobre os Capítulos 3 e 4 do livro de referência \cite{metodologiaWazlawick}.
+
+\bibliography{ref}
+
+\end{document}
